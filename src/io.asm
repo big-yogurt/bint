@@ -1,0 +1,58 @@
+;
+; Input/Output library
+;
+
+include "str.asm"
+include "syscalls.asm"
+
+STDIN = 0
+STDOUT = 1
+STDERR = 2
+
+; args:
+;   rdi - int fd
+;   rsi - const char *str
+fprint_str:
+    push rdx
+    push rax
+
+    ; get string size
+    push rdi
+    mov rdi, rsi
+    call str_len
+    mov rdx, rax
+    pop rdi
+
+    safe_syscall SC_WRITE
+
+    pop rax
+    pop rdx
+    ret
+
+; args:
+;   rdi - const char *str
+print_err:
+    push rsi
+    push rdi
+
+    mov rsi, rdi
+    mov rdi, STDERR
+    call fprint_str
+
+    pop rdi
+    pop rsi
+    ret
+
+; args:
+;   rdi - const char *str
+print_str:
+    push rsi
+    push rdi
+
+    mov rsi, rdi
+    mov rdi, STDOUT
+    call fprint_str
+
+    pop rdi
+    pop rsi
+    ret
