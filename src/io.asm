@@ -9,6 +9,11 @@ STDIN = 0
 STDOUT = 1
 STDERR = 2
 
+; flags for open syscall
+RDONLY = 0
+WRONLY = 1
+RDWR = 2
+
 ; args:
 ;   rdi - int fd
 ;   rsi - const char *str
