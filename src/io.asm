@@ -61,3 +61,19 @@ print_str:
     pop rdi
     pop rsi
     ret
+
+; args:
+;   rdi - int fd
+;   rsi - char ch
+print_char:
+    push rdx
+    push rax
+
+    mov [rsp], rsi
+    mov rsi, rsp
+    mov rdx, 1
+    safe_syscall SC_WRITE
+
+    pop rax
+    pop rdx
+    ret
