@@ -103,7 +103,8 @@ print_uint:
         cmp rcx, 0
         je .end
 
-        pop rdi
+        mov rdi, STDOUT
+        pop rsi
         call print_char
         dec rcx
 
