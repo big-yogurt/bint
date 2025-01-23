@@ -15,3 +15,10 @@ macro safe_syscall syscall_num {
     pop r11
     pop rcx
 }
+
+; args:
+;   rdi - int status
+; no return
+exit:
+    mov rax, SC_EXIT
+    syscall
