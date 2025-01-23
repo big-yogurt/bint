@@ -77,3 +77,39 @@ print_char:
     pop rax
     pop rdx
     ret
+
+; args:
+;   rdi - unsigned long long int num
+print_uint:
+    push rax
+    push rsi
+    push rcx
+
+    mov rax, rdi
+    mov rsi, 10
+    xor rcx, rcx ; counter
+    .loop:
+        xor rdx, rdx
+        div rsi
+        
+        add rdx, '0'
+        push rdx
+        inc rcx
+
+        cmp rax, 0
+        je .print_loop
+        jmp .loop
+    .print_loop:
+        cmp rcx, 0
+        je .end
+
+        pop rdi
+        call print_char
+        dec rcx
+
+        jmp .print_loop
+    .end:
+        pop rcx
+        pop rsi
+        pop rax
+        ret
