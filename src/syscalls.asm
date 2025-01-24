@@ -2,6 +2,7 @@ SC_READ = 0
 SC_WRITE = 1
 SC_OPEN = 2
 SC_CLOSE = 3
+SC_LSEEK = 8
 SC_EXIT = 60
 
 ; this is needed because syscall modifies rcx and r11
