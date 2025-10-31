@@ -37,6 +37,10 @@ _start:
         mov rdx, 1
         safe_syscall SC_READ
 
+        ; check EOF (eax == 0)
+        cmp eax, 0
+        je .end_exec
+
         ; exec
         cmp [rsp], byte '.'
         je .output_byte
@@ -54,7 +58,7 @@ _start:
         je .loop_begin
         cmp [rsp], byte ']'
         je .loop_end
-        jmp .end_exec ; stop if unknown symbol
+        jmp .exec_iter ; ignore unknown symbol
 
         .output_byte:
             mov rdi, STDOUT
