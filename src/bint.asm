@@ -21,8 +21,8 @@ _start:
     safe_syscall SC_OPEN
 
     ; TODO: check descriptor
-    cmp rax, 0
-    je err_fd
+    cmp eax, 0
+    jl err_fd
 
     ; execute program
     mov rbx, rax ; save fp
