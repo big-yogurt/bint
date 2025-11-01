@@ -20,6 +20,7 @@ _start:
     mov rsi, RDONLY
     safe_syscall SC_OPEN
 
+    ; check descriptor
     cmp eax, 0
     jl err_fd
 
