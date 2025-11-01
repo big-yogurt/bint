@@ -95,51 +95,73 @@ _start:
             jmp .exec_iter
         
         .loop_begin:
-            cmp [tape+rcx], byte 0
+            cmp byte [tape+rcx], byte 0
             je .skip_loop
-            
             jmp .exec_iter
 
-        .skip_loop:
-            .loop:
-                mov rdi, rbx
-                mov rsi, rsp
-                mov rdx, 1
-                safe_syscall SC_READ
-                cmp [rsp], byte ']'
-                je .end_skip_loop
-                jmp .loop
-            .end_skip_loop:
-                jmp .exec_iter
-
-        .loop_end:
-            cmp [tape+rcx], byte 0
-            jne .to_loop_begin
-            jmp .exec_iter
-
-        .to_loop_begin:
-            xor r8, r8 ; brace counter
-            .loop_to_begin:
-                mov rdi, rbx
-                mov rsi, -2
-                mov rdx, SEEK_CUR
-                safe_syscall SC_LSEEK
-                
-                mov rdi, rbx
-                mov rsi, rsp
-                mov rdx, 1
-                safe_syscall SC_READ
-
-                cmp [rsp], byte ']'
-                jne .not_yet_loop
-                inc r8
-                .not_yet_loop:
-                    cmp [rsp], byte '['
-                    jne .loop_to_begin
+            .skip_loop:
+                mov r8, 1 ; brace counter
+                .skip_loop_loop:
+                    ; check cell
                     cmp r8, 0
                     je .exec_iter
-                    dec r8
-                    jmp .loop_to_begin
+
+                    ; read symbol
+                    mov rdi, rbx
+                    mov rsi, rsp
+                    mov rdx, 1
+                    safe_syscall SC_READ
+
+                    ; check symbol
+                    cmp byte [rsp], byte '['
+                    je .one_more_loop_begin
+                    cmp byte [rsp], byte ']'
+                    je .one_more_loop_end
+                    jmp .skip_loop_loop
+
+                    .one_more_loop_begin:
+                        inc r8
+                        jmp .skip_loop_loop
+                    .one_more_loop_end:
+                        dec r8
+                        jmp .skip_loop_loop
+
+        .loop_end:
+            cmp byte [tape+rcx], byte 0
+            jne .go_to_loop_begin
+            jmp .exec_iter
+
+            .go_to_loop_begin:
+                mov r8, 1 ; brace counter
+                .go_to_loop_begin_loop:
+                    cmp r8, 0
+                    je .exec_iter
+
+                    ; move back
+                    mov rdi, rbx
+                    mov rsi, -2
+                    mov rdx, SEEK_CUR
+                    safe_syscall SC_LSEEK
+
+                    ; read symbol
+                    mov rdi, rbx
+                    mov rsi, rsp
+                    mov rdx, 1
+                    safe_syscall SC_READ
+
+                    ; check symbol
+                    cmp byte [rsp], byte '['
+                    je .one_more_loop_begin_
+                    cmp byte [rsp], byte ']'
+                    je .one_more_loop_end_
+                    jmp .go_to_loop_begin_loop
+
+                    .one_more_loop_begin_:
+                        dec r8
+                        jmp .go_to_loop_begin_loop
+                    .one_more_loop_end_:
+                        inc r8
+                        jmp .go_to_loop_begin_loop
 
     .end_exec:
 
