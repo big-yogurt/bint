@@ -1,3 +1,14 @@
+; whence (for seek syscall)
+SEEK_SET = 0
+SEEK_CUR = 1
+SEEK_END = 2
+
+; flags for open syscall
+RDONLY = 0
+WRONLY = 1
+RDWR = 2
+
+; syscalls
 SC_READ = 0
 SC_WRITE = 1
 SC_OPEN = 2

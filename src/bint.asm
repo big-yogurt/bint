@@ -4,10 +4,6 @@ include "io.asm"
 
 TAPE_SIZE = 30000
 
-SEEK_SET = 0
-SEEK_CUR = 1
-SEEK_END = 2
-
 entry _start
 _start:
     ; check arguments
